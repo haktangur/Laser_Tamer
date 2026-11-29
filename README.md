@@ -2,7 +2,9 @@
 
 A 3D **laser reflection puzzle** made in Unity 6. Rotate the mirrors with the mouse to bounce a laser beam around the level until it hits the target.
 
-![Gameplay](Docs/gameplay.gif)
+> **Original project:** the game idea, level design and code are my own. It is not a course or tutorial project.
+
+<p align="center"><img src="Docs/overview.png" width="560" alt="Solved level: the beam reaches the target sphere and the win panel appears"></p>
 
 | | |
 |---|---|
@@ -16,7 +18,7 @@ A 3D **laser reflection puzzle** made in Unity 6. Rotate the mirrors with the mo
 ## Core Mechanics
 
 ### 1. Reflecting laser (iterative raycasting)
-![Laser reflection](Docs/laser.png)
+<p align="center"><img src="Docs/laser.png" width="560" alt="Laser reflecting off two mirrors"></p>
 
 `LaserSystem3D.cs` rebuilds the beam every frame:
 
@@ -28,7 +30,7 @@ A 3D **laser reflection puzzle** made in Unity 6. Rotate the mirrors with the mo
 Hitting anything that is not a mirror stops the beam. Missing everything draws the beam out to its maximum range.
 
 ### 2. Mouse-driven mirror rotation
-![Mirror rotation](Docs/mirrors.png)
+<p align="center"><img src="Docs/mirrors.png" width="520" alt="A different mirror angle sends the beam on a longer path that misses the target"></p>
 
 `MirrorController.cs` uses the new Input System:
 
@@ -36,7 +38,7 @@ Hitting anything that is not a mirror stops the beam. Missing everything draws t
 - While the button is held, the horizontal mouse delta rotates the mirror around its Y axis. The `rotationSpeed` is set per mirror, so some mirrors turn faster than others.
 
 ### 3. Win condition and level flow
-- When the beam reaches an object on the **Target** layer, `LaserSystem3D` notifies the `GameManager`.
+- When the beam reaches an object on the **Target** layer (the sphere), `LaserSystem3D` notifies the `GameManager` (see the screenshot at the top). The UI is in Turkish: *Başarılı* = "Success", *Sonraki Bölüm* = "Next Level".
 - `GameManager` (a singleton) shows the win panel exactly once and loads the next scene by build index. After the last level it returns to the first one.
 - Level 2 adds more mirrors for a longer reflection path.
 
@@ -63,7 +65,9 @@ Assets/
 
 ## About This Project
 
-All of the gameplay code in this repository was **written by me by hand**. No AI code-generation tools were used to write it. I learned the techniques from **GameDev.tv** courses, the Unity documentation (Physics.Raycast, Vector3.Reflect, LineRenderer, Input System) and tutorial videos.
+Laser Tamer is an **original idea** that I designed and built on my own, without following a course or tutorial for this game. All of the gameplay code was **written by me by hand**. No AI code-generation tools were used to write it.
+
+To build it, I applied what I had learned from **GameDev.tv** courses and researched each piece I needed in the Unity documentation (`Physics.Raycast`, `Vector3.Reflect`, `LineRenderer`, the Input System) and in tutorial videos.
 
 ## Credits
 
